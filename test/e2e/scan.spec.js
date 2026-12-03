@@ -163,7 +163,7 @@ test('verlorene Antwort wird nur geprüft und derselbe Scan bewusst wiederholt',
     await expect.poll(() => checks).toBe(2);
     await page.getByRole('button', { name: 'Denselben Scan erneut senden' }).click();
     await expect(input).toBeEnabled();
-    expect(posts).toHaveLength(2);
+    await expect.poll(() => posts.length).toBe(2);
     expect(posts[0].scanId).toBe(posts[1].scanId);
 });
 

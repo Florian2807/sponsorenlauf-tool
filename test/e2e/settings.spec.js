@@ -47,7 +47,7 @@ test('Import, Etiketten und Export funktionieren direkt im Arbeitsbereich', asyn
     await panel.getByLabel('Klasse Zeile 1', { exact: true }).selectOption('5a');
     await panel.getByRole('button', { name: 'Importieren', exact: true }).click();
     await expect(page.locator('.setup-view:not([hidden])')).toBeVisible();
-    expect(imported.students[0]).toMatchObject({ vorname: 'Anna', nachname: 'Schmidt', klasse: '5a' });
+    await expect.poll(() => imported?.students?.[0]).toMatchObject({ vorname: 'Anna', nachname: 'Schmidt', klasse: '5a' });
     await page.route('**/api/generate-labels?*', route => route.fulfill({ contentType: 'application/pdf', body: '%PDF-1.4\n' }));
     await navigation.getByRole('button', { name: 'Etiketten generieren', exact: true }).click();
     await expect(panel.getByRole('heading', { name: 'Etiketten generieren', exact: true })).toBeVisible();
